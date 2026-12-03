@@ -3839,6 +3839,24 @@ define Device/tplink_be450-ubi
 endef
 TARGET_DEVICES += tplink_be450-ubi
 
+define Device/tplink_eap603-outdoor-v1
+  DEVICE_VENDOR := TP-Link
+  DEVICE_MODEL := EAP603-Outdoor
+  DEVICE_VARIANT := v1
+  DEVICE_DTS := mt7981b-tplink-eap603-outdoor-v1
+  DEVICE_DTS_DIR := ../dts
+  UBINIZE_OPTS := -E 5
+  BLOCKSIZE := 128k
+  PAGESIZE := 2048
+  IMAGE_SIZE := 39424k
+  KERNEL_IN_UBI := 1
+  KERNEL_INITRAMFS := kernel-bin | lzma | \
+	fit lzma $$(KDIR)/image-$$(firstword $$(DEVICE_DTS)).dtb with-initrd | pad-to 64k
+  IMAGE/sysupgrade.bin := sysupgrade-tar | append-metadata
+  DEVICE_PACKAGES := kmod-mt7915e kmod-mt7981-firmware mt7981-wo-firmware
+endef
+TARGET_DEVICES += tplink_eap603-outdoor-v1
+
 define Device/tplink_eap683-lr
   DEVICE_VENDOR := TP-Link
   DEVICE_MODEL := EAP683-LR
